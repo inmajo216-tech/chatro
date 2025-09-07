@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* كل شاشة */
+.view {
+  display: none;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.view input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.view button {
+  background: #4facfe;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.view button:hover {
+  background: #00c6fb;
+}
+
+/* الدردشة */
+#chat-messages {
+  border: 1px solid #ddd;
+  height: 200px;
+  overflow-y: auto;
+  margin: 10px 0;
+  padding: 10px;
+  text-align: left;
+}
+
+#chat-messages .me {
+  text-align: right;
+  background: #4facfe;
+  color: white;
+  margin: 5px;
+  padding: 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+#chat-messages .them {
+  text-align: left;
+  background: #eee;
+  margin: 5px;
+  padding: 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.chat-input-box {
+  display: flex;
+  gap: 5px;
+}
+
+.chat-input-box input {
+  flex: 1;
+}
+
+/* الإشعارات */
+#notification {
+  visibility: hidden;
+  min-width: 200px;
+  background-color: #2ecc71;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 12px;
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+}
+
+#notification.show {
+  visibility: visible;
+  animation: fadein 0.5s, fadeout 0.5s 3s;
+}
+
+@keyframes fadein { from { opacity: 0; top: 0; } to { opacity: 1; top: 20px; } }
+@keyframes fadeout { from { opacity: 1; top: 20px; } to { opacity: 0; top: 0; } }
+
+/* زر الوضع الليلي */
+#theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* الوضع الداكن */
+body.dark-mode {
+  background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+}
+body.dark-mode .view {
+  background: #2c2c2c;
+  color: #f0f0f0;
+}
+body.dark-mode .view input {
+  background: #3a3a3a;
+  border: 1px solid #555;
+  color: #fff;
+}
+body.dark-mode #theme-toggle {
+  background: #2c2c2c;
+  color: #fff;
+}
+

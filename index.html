@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moroccan Chat App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- شاشة الدخول البسيطة -->
+  <div class="view" id="entry-view">
+    <h2>مرحباً 👋</h2>
+    <input type="text" id="entry-name" placeholder="اكتب اسمك">
+    <input type="password" id="entry-password" placeholder="كلمة المرور">
+    <button onclick="enterApp()">دخول</button>
+  </div>
+
+  <!-- إدخال الاسم الكامل -->
+  <div class="view" id="name-view">
+    <h2>أدخل اسمك الكامل</h2>
+    <input type="text" id="full-name" placeholder="الاسم الكامل">
+    <button onclick="handleNameSubmit()">متابعة</button>
+  </div>
+
+  <!-- رفع الصورة -->
+  <div class="view" id="photo-view">
+    <h2>اختر صورة شخصية</h2>
+    <input type="file" id="photo-upload" accept="image/*">
+    <button onclick="handlePhotoSubmit()">رفع</button>
+    <button onclick="skipPhoto()">تخطي</button>
+  </div>
+
+  <!-- القائمة الرئيسية -->
+  <div class="view" id="menu-view">
+    <h2>القائمة الرئيسية</h2>
+    <div id="user-info"></div>
+    <button onclick="showSearch()">🔍 بحث عن مستخدمين</button>
+    <button onclick="showProfile()">👤 الملف الشخصي</button>
+    <button onclick="handleLogout()">🚪 تسجيل الخروج</button>
+  </div>
+
+  <!-- البحث عن المستخدمين -->
+  <div class="view" id="search-view">
+    <h2>بحث عن مستخدمين</h2>
+    <input type="text" id="search-input" placeholder="اكتب اسم المستخدم">
+    <button onclick="searchUsers()">بحث</button>
+    <div id="search-results"></div>
+    <button onclick="showView('menu-view')">⬅ رجوع</button>
+  </div>
+
+  <!-- الملف الشخصي -->
+  <div class="view" id="profile-view">
+    <h2>الملف الشخصي</h2>
+    <div id="profile-info"></div>
+    <h3>طلبات الصداقة</h3>
+    <div id="friend-requests"></div>
+    <h3>أصدقائي</h3>
+    <div id="friends-list"></div>
+    <button onclick="showView('menu-view')">⬅ رجوع</button>
+  </div>
+
+  <!-- الدردشة -->
+  <div class="view" id="chat-view">
+    <h2>الدردشة مع <span id="chat-with"></span></h2>
+    <div id="chat-messages"></div>
+    <div class="chat-input-box">
+      <input type="text" id="chat-input" placeholder="اكتب رسالة...">
+      <button onclick="sendMessage()">إرسال</button>
+    </div>
+    <button onclick="showView('menu-view')">⬅ إنهاء المحادثة</button>
+  </div>
+
+  <!-- إشعار -->
+  <div id="notification"></div>
+
+  <!-- زر الوضع الليلي -->
+  <button id="theme-toggle">🌙</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
